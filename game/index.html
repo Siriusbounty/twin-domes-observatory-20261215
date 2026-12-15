@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Domes — Observatory Spot-the-Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Twin Domes</h1>
+        <p>Observatory spot-the-difference</p>
+      </div>
+    </div>
+    <div id="counter" aria-live="polite"><span id="left-count">5</span><small>left to find</small></div>
+    <div class="stats">
+      <div class="stat"><label>Level</label><strong id="level-name">1 · First Light</strong>
+        <div id="level-dots" aria-hidden="true"></div>
+      </div>
+      <div class="stat"><label>Score</label><strong id="score">0</strong><span id="combo"></span></div>
+      <div class="stat time-stat"><label>Time</label><strong id="time">1:30</strong>
+        <div id="time-bar"><div id="time-fill"></div></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="hint-btn" type="button">Hint <span id="hints">×3</span></button>
+      <button id="pause-btn" type="button" aria-label="Pause">❚❚</button>
+      <button id="restart-btn" type="button" aria-label="Restart">↻</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <canvas id="panel-left" width="560" height="420" aria-label="Original observatory scene"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap">
+      <canvas id="panel-right" width="560" height="420" aria-label="Altered observatory scene"></canvas>
+      <figcaption>Altered — spot every change</figcaption>
+    </figure>
+
+    <div id="overlay" hidden>
+      <div class="card">
+        <p class="eyebrow" id="overlay-eyebrow">Twin Domes Observatory</p>
+        <h2 id="overlay-title">Two skies. One is lying.</h2>
+        <p id="overlay-text">Find every difference between the twin observatory scenes before the night runs out. Click either panel to mark a change — wrong clicks cost 5 seconds.</p>
+        <button id="overlay-btn" type="button">Start observing</button>
+        <p class="keys">Arrows move crosshair · Enter marks · H hint · P pause · R restart</p>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+  </main>
+
+  <footer id="foot">
+    <span>Click a difference in <b>either</b> panel.</span>
+    <span id="found-label">Found 0 of 5</span>
+    <span>Hints ring the right quadrant — exact spot is yours.</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
